@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:path_provider/path_provider.dart';
-
 import 'models/flashcard.dart';
 import 'models/ink.dart';
 import 'models/note.dart';
