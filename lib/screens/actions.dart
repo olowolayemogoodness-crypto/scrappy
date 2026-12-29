@@ -32,7 +32,7 @@ void openPdf(BuildContext context, PdfDoc d) => Navigator.push(context, Material
 
 Future<void> addPdfs(BuildContext context, {String course = ''}) async {
   final lib = context.lib;
-  final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['pdf']);
+  final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['pdf'], allowMultiple: true);
   if (picked.isEmpty) return;
   final added = await lib.addPdfs(picked, course: course);
   if (course.isNotEmpty || !context.mounted) return;
