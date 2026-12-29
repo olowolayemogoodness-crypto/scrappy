@@ -8,8 +8,9 @@ class PdfDoc {
     this.pages = 0,
     this.sortedBy = '',
     this.reason = '',
-    this.pinned =false,
+    this.pinned = false,
   });
+
   final String id;
   final String file;
   String name;
@@ -21,16 +22,16 @@ class PdfDoc {
   bool pinned;
 
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'file' : file,
-    'name' : name,
-    'course' : 'course',
-    'added' : added,
-    'pages' : pages,
-    'sortedBy' : sortedBy,
-    'reason' : reason,
-    'pinned' : pinned,
-  };
+        'id': id,
+        'file': file,
+        'name': name,
+        'course': course,
+        'added': added,
+        'pages': pages,
+        'sortedBy': sortedBy,
+        'reason': reason,
+        'pinned': pinned,
+      };
 
   static PdfDoc fromJson(Map<String, dynamic> j) => PdfDoc(
         id: j['id'],
