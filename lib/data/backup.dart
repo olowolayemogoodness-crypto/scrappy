@@ -20,13 +20,13 @@ class Backup {
       final name = e.path.substring(rootPath.length + 1);
       archive.addFile(ArchiveFile.bytes(name, await e.readAsBytes()));
     }
-    archive.addFile(ArchiveFile.string(marker, 'Edulink Notes backup made ${DateTime.now().toIso8601String()}'));
+    archive.addFile(ArchiveFile.string(marker, 'Scrappy backup made ${DateTime.now().toIso8601String()}'));
     return ZipEncoder().encodeBytes(archive);
   }
 
   static Future<({int notes, int pdfs, int cards})> restore(NoteStore store, List<int> bytes) async {
     final archive = ZipDecoder().decodeBytes(bytes);
-    if (archive.findFile(marker) == null) throw Exception('That file is not an Edulink Notes backup.');
+    if (archive.findFile(marker) == null) throw Exception('That file is not a Scrappy backup.');
 
     var notes = 0;
     for (final f in archive.files) {
