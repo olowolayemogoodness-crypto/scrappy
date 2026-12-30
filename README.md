@@ -1,17 +1,46 @@
-# edulink_notes
+<p align="center"><img src="assets/branding/logo.png" width="120" alt="Scrappy logo"></p>
 
-A new Flutter project.
+<h1 align="center">Scrappy</h1>
+<p align="center">A handwriting notes app for students, built with Flutter.</p>
 
-## Getting Started
+<p align="center"><a href="https://github.com/olowolayemogoodness-crypto/scrappy/releases/tag/v1.0.0"><b>Download the Android app</b></a></p>
 
-This project is a starting point for a Flutter application.
+## What it does
 
-A few resources to get you started if this is your first Flutter project:
+- **Write by hand** on lined paper with a pen, highlighter, eraser and lasso. Palm rejection and pen-only mode for tablets.
+- **Handwriting becomes text** using Google ML Kit, on the device. A maths mode reads powers, fractions and square roots from the shape of your strokes.
+- **PDFs sort themselves** into your courses: keywords first, then a Cloudflare Workers AI model when it isn't sure.
+- **Flashcards from your notes.** Any line ending in "?" becomes a question, and the lines under it become the answer. Reviews are spaced out with the Leitner system.
+- **Search, tags and pins** across notes and PDFs.
+- **Backup and restore** everything to a single zip file.
+- **Dark mode and colour themes.**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Screenshots
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+<p>
+<img src="assets/screenshots/1_home.png" width="30%">
+<img src="assets/screenshots/2_unsorted.png" width="30%">
+<img src="assets/screenshots/3_editor.png" width="30%">
+</p>
+
+## Run it yourself
+
+```bash
+flutter pub get
+flutter run
+```
+
+PDF sorting with AI needs `lib/services/sorter_config.dart` (not in git, because it holds a key):
+
+```dart
+const sorterUrl = 'https://<your-worker>.workers.dev/classify';
+const sorterToken = '<your token>';
+```
+
+The Cloudflare Worker that does the sorting is in [`worker/`](worker). Without a key, keyword sorting still works.
+
+## Tests
+
+```bash
+flutter test
+```
