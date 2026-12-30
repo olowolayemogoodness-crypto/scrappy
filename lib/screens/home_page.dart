@@ -37,12 +37,7 @@ class HomePage extends StatelessWidget {
           appBar: AppBar(
             title: Row(
               children: [
-                Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(color: context.cs.primary, borderRadius: BorderRadius.circular(10)),
-                  child: Icon(Icons.edit_note, color: context.cs.onPrimary),
-                ),
+                Image.asset('assets/branding/logo.png', width: 36, height: 36),
                 const SizedBox(width: 10),
                 const Text('Scrappy', style: TextStyle(fontWeight: FontWeight.w800)),
               ],
